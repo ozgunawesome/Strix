@@ -16,12 +16,13 @@ var Handler http.Handler
 
 func Init() {
 	listen := app.Env("STRIX_LISTEN", ":4567")
+	directory := app.Env("STRIX_DIRECTORY", "/strix/")
 
 	log = app.GetLogger("api")
 
-	HandleFunc("api", apiHandler)
-	HandleFunc("api/health", apiHealth)
-	HandleFunc("api/log", apiLog)
+	HandleFunc(directory+"api", apiHandler)
+	HandleFunc(directory+"api/health", apiHealth)
+	HandleFunc(directory+"api/log", apiLog)
 
 	initStatic()
 

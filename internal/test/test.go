@@ -23,8 +23,8 @@ var sessionsMu sync.Mutex
 func Init() {
 	log = app.GetLogger("test")
 
-	api.HandleFunc("api/test", apiTest)
-	api.HandleFunc("api/test/screenshot", apiScreenshot)
+	api.HandleFunc("strix/api/test", apiTest)
+	api.HandleFunc("strix/api/test/screenshot", apiScreenshot)
 
 	// cleanup expired sessions
 	go func() {
